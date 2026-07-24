@@ -1,0 +1,51 @@
+{% extends 'base.html' %}{% block heading %}{{ page_title|default('All issues') }}{% endblock %}{% block content %}
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <h2>Issue directory</h2>
+            <p>{{ issues|length }} issue{{ '' if issues|length == 1 else 's' }} matching your filters</p>
+        </div>
+    </div>
+    <form class="filters" method="get"><input name="q" value="{{ filters.q }}"
+            placeholder="Search title, ID, or reporter"><select name="status">
+            <option value="">All statuses</option>{% for item in ['Open','In Progress','Resolved'] %}<option
+                {{ 'selected' if filters.status==item }}>{{ item }}</option>{% endfor %}
+        </select><select name="priority">
+            <option value="">All priorities</option>{% for item in ['High','Medium','Low'] %}<option {{ 'selected' if
+                filters.priority==item }}>{{ item }}</option>{% endfor %}
+        </select><button class="button" type="submit">Filter</button></form>
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Issue</th>
+                    <th>Raised by</th>
+                    <th>Category</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                </tr>
+            </thead>
+            <tbody>{% for issue in issues %}<tr>
+                    <td><strong>{{ issue.title }}</strong><small>#{{ issue.id }}{% if issue.attachment %} · <a
+                                href="{{ url_for('uploaded_file', filename=issue.attachment) }}">Attachment</a>{% endif
+                            %}</small></td>
+                    <td><span class="mini-avatar">{{ issue.employee_initials }}</span>{{ issue.employee_name }}</td>
+                    <td>{{ issue.category }}</td>
+                    <td><span class="tag priority-{{ issue.priority|lower }}">{{ issue.priority }}</span></td>
+                    <td>
+                        <form class="status-form" method="post"
+                            action="{{ url_for('update_status', issue_id=issue.id) }}"><select
+                                class="status-select {{ issue.status|lower|replace(' ','-') }}" name="status">
+                                <option {{ 'selected' if issue.status=='Open' }}>Open</option>
+                                <option {{ 'selected' if issue.status=='In Progress' }}>In Progress</option>
+                                <option {{ 'selected' if issue.status=='Resolved' }}>Resolved</option>
+                            </select><button class="tiny-save" type="submit">Save</button></form>
+                    </td>
+                    <td>{{ issue.created_at|date }}</td>
+                </tr>{% else %}<tr>
+                    <td colspan="6" class="empty">No issues match these filters.</td>
+                </tr>{% endfor %}</tbody>
+        </table>
+    </div>
+</section>{% endblock %}

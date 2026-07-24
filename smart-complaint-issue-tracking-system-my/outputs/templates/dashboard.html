@@ -1,0 +1,44 @@
+{% extends 'base.html' %}{% block heading %}Good afternoon, {{ account.name }}{% endblock %}{% block content %}<section
+    class="metrics">
+    <article>
+        <p>Total issues</p><b>{{ totals.total }}</b><small>All submitted requests</small>
+    </article>
+    <article>
+        <p>Open issues</p><b>{{ totals.open_count or 0 }}</b><small class="warning">Needs attention</small>
+    </article>
+    <article>
+        <p>In progress</p><b>{{ totals.progress_count or 0 }}</b><small>Being worked on</small>
+    </article>
+    <article>
+        <p>Resolved</p><b>{{ totals.resolved_count or 0 }}</b><small class="success-text">Completed requests</small>
+    </article>
+</section>
+<section class="two-col">
+    <article class="panel">
+        <div class="panel-head">
+            <div>
+                <h2>Recent issues</h2>
+                <p>Latest requests from your team</p>
+            </div><a href="{{ url_for('issues') }}">View all →</a>
+        </div>
+        <div class="recent">{% for issue in recent %}<div class="recent-row">
+                <div class="avatar">{{ issue.employee_initials }}</div>
+                <div class="grow"><strong>{{ issue.title }}</strong><small>#{{ issue.id }} · {{ issue.employee_name
+                        }}</small></div><span class="tag {{ issue.status|lower|replace(' ','-') }}">{{ issue.status
+                    }}</span>
+            </div>{% endfor %}</div>
+    </article>
+    <article class="panel">
+        <div class="panel-head">
+            <div>
+                <h2>Issues by category</h2>
+                <p>Where your team needs help</p>
+            </div><a href="{{ url_for('reports') }}">Full report →</a>
+        </div>
+        <div class="category-list">{% for row in category_rows %}<div><span>{{ row.category }}</span><b>{{ row.count
+                    }}</b></div>{% endfor %}</div>
+        <div class="help"><b>Keep work moving</b>
+            <p>Assign high-priority issues promptly to meet your service targets.</p>
+        </div>
+    </article>
+</section>{% endblock %}

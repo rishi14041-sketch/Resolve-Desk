@@ -1,0 +1,27 @@
+{% extends 'base.html' %}{% block heading %}Reports & analytics{% endblock %}{% block content %}<section
+    class="metrics report-total">
+    <article>
+        <p>Total recorded issues</p><b>{{ total }}</b><small>Live data from the complaint database</small>
+    </article>
+</section>
+<section class="two-col">{% for title, rows in [('Status overview', status_data), ('Priority overview', priority_data)]
+    %}<article class="panel">
+        <div class="panel-head">
+            <div>
+                <h2>{{ title }}</h2>
+                <p>Current distribution of issues</p>
+            </div>
+        </div>
+        <div class="bar-list">{% for row in rows %}<div><span>{{ row[0] }}</span><i><em style="width: {{ (row[1] / total * 100) if total else 0 }}%;"></em></i><b>{{ row[1] }}</b></div>{%
+            endfor %}</div>
+    </article>{% endfor %}</section>
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <h2>Category breakdown</h2>
+            <p>Issues grouped by responsible department</p>
+        </div>
+    </div>
+    <div class="category-list report">{% for row in category_data %}<div><span>{{ row[0] }}</span><i><em style="width: {{ (row[1] / total * 100) if total else 0 }}%;"></em></i><b>{{ row[1] }}</b></div>
+        {% endfor %}</div>
+</section>{% endblock %}

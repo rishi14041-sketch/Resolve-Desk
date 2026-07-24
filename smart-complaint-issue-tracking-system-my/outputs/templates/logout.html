@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block heading %}Sign out{% endblock %}
+
+{% block content %}
+<div class="info-panel">
+    <div class="info-card">
+        <h2>Are you sure you want to sign out?</h2>
+        <p class="info-intro">Signing out will end your session. You can sign back in anytime using your credentials.</p>
+        <form method="post" style="margin-top:16px; display:flex; gap:12px;">
+            <button class="button primary" type="submit">Sign out</button>
+            <a class="button" href="{{ url_for('dashboard') }}">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

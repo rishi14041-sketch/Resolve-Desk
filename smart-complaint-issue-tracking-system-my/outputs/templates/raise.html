@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% block heading %}Raise a new issue{% endblock %}{% block content %}<section
+    class="form-panel">
+    <div>
+        <h2>Tell us what needs attention</h2>
+        <p>Give the support team enough detail to get started quickly.</p>
+    </div>
+    <form method="post" enctype="multipart/form-data" class="issue-form"><label>Issue Title<input required name="title"
+                value="{{ request.form.get('title','') }}" placeholder="Briefly describe the problem"></label>
+        <div class="form-grid"><label>Category<select name="category">{% for item in ['IT Support','Facilities','Human
+                    Resources','Finance','Other'] %}<option value="{{ item }}" {{ 'selected' if request.form.get('category', 'IT Support') == item }}>{{ item }}</option>{% endfor
+                    %}</select></label><label>Priority<select name="priority">{% for item in ['Low','Medium','High'] %}
+                    <option value="{{ item }}" {{ 'selected' if request.form.get('priority', 'Medium') == item }}>{{ item }}</option>{% endfor %}</select></label></div>
+        <label>Description<textarea required name="description"
+                placeholder="Include any context that could help resolve the issue faster…">{{ request.form.get('description','') }}</textarea></label><label>Screenshot
+            or attachment <small>(optional; max 5 MB)</small><input class="file-input" type="file" name="attachment"
+                accept=".png,.jpg,.jpeg,.gif,.webp,.pdf"></label>
+        <div class="actions"><a class="button" href="{{ url_for('my_issues') }}">Cancel</a><button class="button primary"
+                type="submit">Submit Issue</button></div>
+    </form>
+</section>{% endblock %}

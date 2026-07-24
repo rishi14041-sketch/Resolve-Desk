@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block heading %}{{ page_title }}{% endblock %}{% block content %}<section
+    class="panel info-panel">
+    <p class="info-intro">{{ intro }}</p>
+    <div class="info-grid">{% for title, text in sections %}<article class="info-card">
+            <h2>{{ title }}</h2>
+            <p>{{ text }}</p>
+        </article>{% endfor %}</div>
+</section>{% endblock %}
